@@ -1,40 +1,15 @@
 {
+  "files": [],
   "compilerOptions": {
-    "target": "ES2018",
     "module": "ESNext",
-    "moduleResolution": "Node",
-    "lib": [
-      "ESNext",
-      "ESNext.AsyncIterable",
-      "DOM"
-    ],
-    "esModuleInterop": true,
-    "allowJs": true,
-    "sourceMap": true,
-    "strict": true,
-    "noEmit": true,
+    "moduleResolution": "Bundler",
     "experimentalDecorators": true,
-    "baseUrl": ".",
-    "paths": {
-      "~/*": [
-        "./*"
-      ],
-      "@/*": [
-        "./*"
-      ]
-    },
-    "types": [
-      "@nuxt/types",
-      "@nuxtjs/axios",
-      "@types/node",
-      "@types/jest",
-      "@types/supertest"
-    ]
+    "emitDecoratorMetadata": true,
+    "types": ["node", "vitest/globals"]
   },
-  "exclude": [
-    "node_modules",
-    ".nuxt",
-    ".nest",
-    "server"
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
   ]
 }

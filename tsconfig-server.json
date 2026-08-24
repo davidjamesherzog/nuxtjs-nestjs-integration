@@ -1,15 +1,20 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
-    "target": "es2017",
+    "target": "ES2023",
     "sourceMap": true,
-    "outDir": "./.nest",
-    "baseUrl": "./",
-    "incremental": true
-  }
+    "outDir": "./dist/server",
+    "rootDir": "./server/src",
+    "types": ["node"],
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["server/src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "server/**/*.spec.ts"]
 }
