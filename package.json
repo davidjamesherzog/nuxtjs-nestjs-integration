@@ -2,6 +2,11 @@
   "name": "nuxtjs-nestjs-integration",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "18.20.8",
+    "npm": "10.8.2"
+  },
+  "packageManager": "npm@10.8.2",
   "scripts": {
     "dev": "nuxt",
     "dev:server": "nest start --debug --watch",
@@ -31,11 +36,12 @@
     "@nestjs/cli": "^7.6.0",
     "@nestjs/schematics": "^7.3.1",
     "@nestjs/testing": "^7.6.15",
-    "@nuxt/types": "^2.15.3",
-    "@nuxt/typescript-build": "^2.1.0",
+    "@nuxt/types": "2.15.3",
+    "@nuxt/typescript-build": "2.1.0",
     "@nuxtjs/eslint-config-typescript": "^6.0.0",
-    "@nuxtjs/eslint-module": "^3.0.2",
+    "@types/estree": "0.0.52",
     "@types/jest": "^26.0.22",
+    "@types/node": "18.16.19",
     "@types/supertest": "^2.0.10",
     "@vue/test-utils": "^1.1.3",
     "babel-core": "7.0.0-bridge.0",
@@ -50,6 +56,7 @@
     "prettier": "^2.2.1",
     "supertest": "^6.1.3",
     "ts-jest": "^26.5.4",
-    "vue-jest": "^3.0.4"
+    "vue-jest": "3.0.4",
+    "webpack": "4.47.0"
   }
 }
