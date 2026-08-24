@@ -69,11 +69,9 @@ typings/
 
 # nuxt.js build output
 .nuxt
+.output
 
-# nest.js build output
-.nest
-
-# Nuxt generate
+# Build output
 dist
 
 # vuepress build output

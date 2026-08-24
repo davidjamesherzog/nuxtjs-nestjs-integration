@@ -1,28 +1,65 @@
-# nuxtjs-nestjs-integration
-This is a sample application that brings Nuxt.js and Nest.js together.
+# Nuxt + Nest integration
 
-## Build Setup
+Example application using Nuxt 4 as the SSR frontend and NestJS 11 as the API.
+
+## Requirements
+
+- Node.js 22.21.x (defined in `.nvmrc`)
+- npm 11.19.x
 
 ```bash
-# install dependencies
-$ npm install
-
-# run tests
-$ npm run test:client (client only)
-$ npm run test:server (server only)
-$ npm run test:e2e (end to end server tests)
-$ npm run test (all)
-
-# serve with hot reload at localhost:3000 (client) and localhost:4000 (server)
-$ npm run dev:server
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+nvm install 22.21.0
+nvm use 22.21.0
+npm install
 ```
 
-For detailed explanation on how this was setup, check out this [post](https://davidjamesherzog.github.io/2021/03/28/nuxtjs-nestjs-integration/).
+## Development
+
+The main command starts both processes with hot reload:
+
+```bash
+npm run dev
+```
+
+- Nuxt: http://localhost:3000
+- Nest API: http://localhost:4000/api
+- Nuxt proxies `/api/**` to Nest, allowing the browser to use a single origin.
+
+They can also be started separately:
+
+```bash
+npm run dev:client
+npm run dev:server
+```
+
+## Validation
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```
+
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+Nuxt generates `.output/` and Nest generates `dist/server/`. On a production
+platform, they can also run as independent services using
+`npm run start:client` and `npm run start:server`.
+
+## Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `API_PORT` | `4000` | Port used by the Nest API |
+| `NUXT_API_TARGET` | `http://localhost:4000` | Target for Nuxt's `/api` proxy; set at build time |
+
+Example:
+
+```bash
+NUXT_API_TARGET=http://api:4000 npm run build
+```
